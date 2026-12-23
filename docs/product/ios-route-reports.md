@@ -57,7 +57,7 @@ explicit revision adoption independently.
 
 Package tests and an unsigned iPhoneOS build are required before merging. They
 do not establish simulator interaction, live API compatibility or real-world
-route safety. The current Kvant device tool lists an Android emulator and no
+route safety. The current development host device tool lists an Android emulator and no
 available iOS simulator; its open operation also fails the provider's active-run
 ownership check. The requested entrance/resume/decision simulator walkthrough
 remains unverified. No manual device-control fallback was used.

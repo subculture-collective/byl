@@ -205,7 +205,7 @@
 ### Task 12: Wiring, operations, docs
 
 **Files:**
-- Replace: `backend/cmd/api/main.go`; modify `backend/Dockerfile` (Go 1.24), `backend/docker-compose.yml`, `backend/docker-compose.nuc.yml`, `backend/.env.example`, `Makefile`, `.gitea/workflows/ci.yml`, `README.md`, `docs/deployment/nuc-almaz.md`, `.gitignore` (`backend/data/`)
+- Replace: `backend/cmd/api/main.go`; modify `backend/Dockerfile` (Go 1.24), `backend/docker-compose.yml`, `backend/docker-compose.nuc.yml`, `backend/.env.example`, `Makefile`, `.gitea/workflows/ci.yml`, `README.md`, `docs/deployment/production-edge.md`, `.gitignore` (`backend/data/`)
 - Complete: `backend/api/openapi.yaml` schemas for every response.
 
 - [ ] `main.go`: load config, open pool, build providers, `jobs.New(...).Run` in a goroutine, router, graceful shutdown on SIGINT/SIGTERM with 10 s timeout.

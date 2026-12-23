@@ -1,4 +1,4 @@
-# NUC deployment stack. Fill .env from .env.example; never set DEV_AUTH_ENABLED here.
+# Production server deployment stack. Fill .env from .env.example; never set DEV_AUTH_ENABLED here.
 services:
   postgres:
     image: postgres:16-alpine

@@ -42,7 +42,7 @@ help:
 	@printf "  make api-places           Curl places near downtown Downers Grove\n"
 	@printf "  make api-tour             Curl the Downtown Memory Loop tour\n"
 	@printf "  make backend-test         Run Go tests against a throwaway Postgres\n\n"
-	@printf "NUC / Almaz deployment:\n"
+	@printf "Production deployment:\n"
 	@printf "  make nuc-up               Start deployment stack\n"
 	@printf "  make nuc-down             Stop deployment stack\n"
 	@printf "  make nuc-logs             Follow deployment logs\n"

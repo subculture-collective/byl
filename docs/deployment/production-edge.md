@@ -1,13 +1,13 @@
-# NUC / Almaz deployment
+# The production server / edge server deployment
 
-The Go API, PostgreSQL, MinIO (media), and Valhalla (routing) run on the NUC.
-Cloudflare and Caddy stay on Almaz and reverse-proxy the public hostname to the NUC.
+The Go API, PostgreSQL, MinIO (media), and Valhalla (routing) run on the production server.
+Cloudflare and Caddy stay on the edge server and reverse-proxy the public hostname to the production server.
 
 ## Services
 
-- `web` serves the visitor site at `/` and the curator admin at `/admin` (nginx, port `3000` on the NUC) and proxies `/api` and `/media` to the API. Point a public hostname such as `museum.example.com` at it through Caddy; shared route links are `https://<that host>/t/{slug}`.
+- `web` serves the visitor site at `/` and the curator admin at `/admin` (nginx, port `3000` on the production server) and proxies `/api` and `/media` to the API. Point a public hostname such as `museum.example.com` at it through Caddy; shared route links are `https://<that host>/t/{slug}`.
 - `postgres` stays on the private Docker network only.
-- `api` listens on `:8080` inside Docker and publishes `8080` on the NUC for Almaz to reach. It also runs the background job worker.
+- `api` listens on `:8080` inside Docker and publishes `8080` on the production server for the edge server to reach. It also runs the background job worker.
 - `minio` stores uploaded media and narration audio. Publish port `9000` to the LAN so Caddy can serve the bucket, or front it with Cloudflare R2 later by changing the `S3_*` variables.
 - `valhalla` computes walking and cycling routes from an Illinois OpenStreetMap extract. Its first start downloads the extract and builds tiles; budget 20 to 60 minutes and several GB of disk. Route jobs that run before it is ready fail after three attempts; retry them from the admin API once Valhalla reports it is serving tiles, or publish tours after that point.
 
@@ -85,26 +85,26 @@ Sign in once with the bootstrap email through a client to receive the admin role
 
 ## Caddy / Cloudflare
 
-Sample Caddyfile: `backend/deploy/Caddyfile.almaz`
+Sample Caddyfile: `backend/deploy/Caddyfile.edge`
 
 ```caddy
 museum-api.example.com {
 	encode zstd gzip
-	reverse_proxy http://nuc.lan:8080
+	reverse_proxy http://app-host.lan:8080
 }
 
 museum-media.example.com {
 	encode zstd gzip
-	reverse_proxy http://nuc.lan:9000
+	reverse_proxy http://app-host.lan:9000
 }
 
 museum-admin.example.com {
 	encode zstd gzip
-	reverse_proxy http://nuc.lan:3000
+	reverse_proxy http://app-host.lan:3000
 }
 ```
 
-Replace `nuc.lan` with the NUC hostname or LAN IP reachable from Almaz. Point the Cloudflare DNS/tunnel routes at Almaz, not directly at the NUC.
+Replace `app-host.lan` with the production server hostname or LAN IP reachable from the edge server. Point the Cloudflare DNS/tunnel routes at the edge server, not directly at the production server.
 
 ## Make commands
 
@@ -138,10 +138,10 @@ curl http://localhost:8080/api/v1/cities
 curl http://localhost:8080/api/v1/tours/downtown-memory-loop
 ```
 
-From Almaz, verify the upstream before editing the public route:
+From the edge server, verify the upstream before editing the public route:
 
 ```bash
-curl http://nuc.lan:8080/healthz
+curl http://app-host.lan:8080/healthz
 ```
 
 When going through Caddy/Cloudflare, use the public hostname instead of localhost.

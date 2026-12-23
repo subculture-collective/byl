@@ -74,7 +74,7 @@ an independently refreshed urgent-notice feed is outside this change.
 
 ## Verification and limits
 
-On Soyuz, all 112 Swift package tests pass, including 17 new revision tests.
+On the Mac workstation, all 112 Swift package tests pass, including 17 new revision tests.
 They cover shared fixture decoding and reordered stop IDs, older response
 compatibility, cache-only legacy resume, retained geometry/stories, offline
 restore despite a newer tour cache, missing-cache refusal, durable-start failure,
