@@ -1,7 +1,7 @@
 # Byl web releases
 
-The public application is https://byl.subcult.tv. Almaz's existing wildcard
-Cloudflare tunnel and Caddy route forward to the NUC at `10.0.0.56:3093`.
+The public application is https://byl.subcult.tv. The edge server's existing wildcard
+Cloudflare tunnel and Caddy route forward to the production server at `192.0.2.56:3093`.
 The isolated Compose project `byl` owns PostgreSQL, the Go API, nginx web client,
 and its database/media volumes. The retired museum checkout and database volume
 are outside this deployment.
@@ -15,7 +15,7 @@ revision, check migrations against a disposable database, verify static assets,
 and transfer the images through a dedicated SSH key. A retry reuses any image
 already accepted for that revision.
 
-The pinned `fleet-deploy` receiver on NUC accepts only Byl's `api` and `web`
+The pinned `fleet-deploy` receiver on the production server accepts only Byl's `api` and `web`
 services. It requires current main, matching source/revision labels, unchanged
 runtime settings and the operator-owned pre-deployment hook. The hook refuses
 changed migration files or a schema version other than 16, then saves a PostgreSQL
@@ -48,9 +48,10 @@ This workflow does not distribute iOS or Android binaries.
 ## Host configuration and secrets
 
 The operator installs `deploy/compose.yml` in `/srv/apps/projects/byl`, with a
-mode-0600 `.env` containing the database credentials and image selections.
-`deploy/byl.Caddyfile` is the dedicated Almaz route. PostgreSQL and API publish
-no host ports. Port 3093 accepts ingress from Almaz through the host firewall.
+mode-0600 `.env` containing the database credentials, image selections and `WEB_BIND_ADDRESS`
+(the private address the web port binds to, for example `192.0.2.56`).
+`deploy/byl.Caddyfile` is the dedicated edge server route. PostgreSQL and API publish
+no host ports. Port 3093 accepts ingress from the edge server through the host firewall.
 
 Only `HOMELAB_DEPLOY_KEY` and `HOMELAB_KNOWN_HOSTS` belong in the repository's
 encrypted Actions secrets. The app key is restricted to one fixed receiver/profile
@@ -76,7 +77,7 @@ Run `python3 scripts/verify_release.py <full-revision>` for public release check
 `bash scripts/release.sh` builds and smoke-tests without deploying by default.
 
 Host-only receiver state lives in
-`/srv/apps/byl/deploy/state/releases/` on the NUC. Each `receipt.json` records prior and
+`/srv/apps/byl/deploy/state/releases/` on the production server. Each `receipt.json` records prior and
 new image IDs and an exact rollback command. Check that a later deployment has
 not superseded it before running that command as the host operator. CI refuses
 to deploy an old revision. Do not run migration `down` to roll back an image.

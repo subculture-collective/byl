@@ -223,7 +223,7 @@
     "swift_package": {
       "tests": 190,
       "failures": 0,
-      "scope": "Soyuz macOS package tests, not iOS device execution."
+      "scope": "Mac workstation macOS package tests, not iOS device execution."
     },
     "web": {
       "unit_tests": 184,

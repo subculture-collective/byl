@@ -60,13 +60,13 @@ of private list reads. Detail and confirmation changes reset the scroll position
 
 The synthetic contract fixture is
 `backend/api/fixtures/route-briefs-v1/brief-response.json`; the iOS test resource
-is byte-identical. On Soyuz, all 95 Swift package tests passed, including 14 new
+is byte-identical. On the Mac workstation, all 95 Swift package tests passed, including 14 new
 suggestion tests covering DTO defaults and status mapping, request headers,
 successful cleanup, exact replay after flow recreation, uncertain responses,
 validation, quotas, gate failures, unauthorized responses, account/origin
 partitioning, late account responses, owner checks, pagination, simultaneous
 taps, and failed persistence. Backup exclusion is read back in the storage test.
-An unsigned iOS app build also passed on Soyuz after the package tests.
+An unsigned iOS app build also passed on the Mac workstation after the package tests.
 
 The local T3 device session could not open: **The calling provider no longer owns
 an active thread run.** This Linux host has no iOS simulator, and no device input

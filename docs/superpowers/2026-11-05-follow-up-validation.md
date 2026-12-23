@@ -101,14 +101,14 @@ The Android Gradle 8.14.3 wrapper is checked in with the official distribution S
 
 ## Validation and limits
 
-Validation used isolated PostgreSQL/API resources on Kvant and an isolated source copy on Soyuz. No production deployment, production migration, signing, or store release was performed.
+Validation used isolated PostgreSQL/API resources on the development host and an isolated source copy on the Mac workstation. No production deployment, production migration, signing, or store release was performed.
 
 | Area | Result |
 | --- | --- |
 | Backend | Full Go suite against PostgreSQL, vet, and build passed, including OpenAPI conformance, progress concurrency/reset, transaction rollback, and source/provider regressions. |
 | Web | Type checks, lint, 64 unit tests, and all 14 browser integration tests passed. Browser tests used a real isolated API/database. Production Docker image built successfully. |
 | Android | 68 core tests, debug assembly, and lint passed with Java 21, Gradle 8.14.3, and SDK 35. Core bytecode targets Java 17. An API 35 emulator loaded the seed tour, showed its first moment after manual arrival, and advanced to stop 2. |
-| iOS | All 79 Swift package tests passed on Soyuz with Xcode 27.2. Unsigned iPhone and generic Simulator builds passed. Supported device tooling exposed no iOS host; iOS UI, physical GPS, and background audio remain untested. |
+| iOS | All 79 Swift package tests passed on the Mac workstation with Xcode 27.2. Unsigned iPhone and generic Simulator builds passed. Supported device tooling exposed no iOS host; iOS UI, physical GPS, and background audio remain untested. |
 | CI configuration | Backend quality; web quality including browser integration; SDK-independent Android core tests; iOS build/package tests. Android app assembly/lint were validated locally. Hosted results belong to the follow-up PR's checks. |
 
 These builds replace the earlier “written blind” status with compilation evidence. Physical-device and production runtime qualification remain separate. Routing still requires a ready service and tiles, and external media/model-provider availability remains an operational dependency.

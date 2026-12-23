@@ -55,7 +55,7 @@ client behavior; they do not replace the backend's actual PostgreSQL contract
 tests or live qualification.
 
 Run `:core:test`, `:app:assembleDebug` and `:app:lintDebug` with the Android SDK
-before merging. Native interaction remains unverified: the Kvant device tool
+before merging. Native interaction remains unverified: the development host device tool
 lists the Android 15 emulator with sufficient host space, but its open operation
 fails the provider's active-run ownership check. The selected-entrance, resumed
 form and decision walkthrough needs that device path restored. No manual device

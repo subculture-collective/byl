@@ -143,6 +143,6 @@ test('every admin nav link resolves under /admin', async ({ page }) => {
 ### Task 7: Docs and handoff
 
 **Files:**
-- Modify: `README.md` (web section: visitor at `/`, admin at `/admin`), `web/README.md`, `docs/deployment/nuc-almaz.md` (admin URL), `web/nginx.conf` only if a `/t/` rule is needed (it is not: the SPA fallback serves it).
+- Modify: `README.md` (web section: visitor at `/`, admin at `/admin`), `web/README.md`, `docs/deployment/production-edge.md` (admin URL), `web/nginx.conf` only if a `/t/` rule is needed (it is not: the SPA fallback serves it).
 
 - [x] **Step 1: Update docs.** **Step 2: Run** `npm run check && npm run lint && npx vitest run src/lib` and the full e2e — PASS. **Step 3: Commit** `docs(web): visitor app and admin prefix`.

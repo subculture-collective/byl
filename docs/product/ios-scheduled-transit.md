@@ -93,7 +93,7 @@ unchanged for the wire-contract check.
 
 Native UI interaction remains unverified in this run. T3 device inventory found
 a local Android simulator, but opening it failed with an active-run ownership
-error. Soyuz supplied package tests and an unsigned build, but is not an exposed
+error. The Mac workstation supplied package tests and an unsigned build, but is not an exposed
 T3 iOS device host. No alternate native UI driver was used. A phone walkthrough,
 accessibility and appearance checks, real CTA timetable/service checks and street
 entrance verification remain qualification work before enabling public transit.

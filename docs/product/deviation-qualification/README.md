@@ -18,7 +18,7 @@ field truth. Great Western is PR #126; Prairie Path is merged PR #125.
 | Surface | Observed result | Limit |
 | --- | --- | --- |
 | Web | 184 unit tests and 93 Chromium cases pass on the Great Western branch, including contribution controls, offline retry, deletion and navigation cases. | Disposable API and synthetic observation transports; phone-width rendering is not native-device execution. |
-| Swift | 190 package tests pass on Soyuz against the current source, including detector, context, durable store, API and trip controller tests. | macOS package execution, not representative iOS GPS/background behavior. |
+| Swift | 190 package tests pass on the Mac workstation against the current source, including detector, context, durable store, API and trip controller tests. | macOS package execution, not representative iOS GPS/background behavior. |
 | Kotlin | Pinned Gradle container core suite builds and passes against d32fd20. | JVM tests, not Android location-service/device behavior. |
 | Backend | Race-enabled HTTP, repository, config and model contribution suites pass with actual disposable PostgreSQL. | They prove software behavior for consent/replay, withdrawal, expiry, physical deletion, redaction, restore hold and review grouping. They do not inspect production copies or logs. |
 | Current public gate | `/api/v1/route-contribution-intake` returns HTTP 200 with `enabled:false`, `calibrated:false`, withdrawal available. | Read-only snapshot; no admission or activation was performed. |

@@ -439,7 +439,7 @@ backend/
 - Compose: add `minio` (optional, `media` profile) and `valhalla` (optional,
   `routing` profile). Defaults run only Postgres and the API with `fs` media
   and `straightline` routing.
-- NUC compose: same, with `.env` holding the real values. Deployment doc
+- Production server compose: same, with `.env` holding the real values. Deployment doc
   updated with the Valhalla tile build and the MinIO bucket setup.
 - Makefile: `api-tours`, `api-places`, `api-tour` replace `api-spaces` and
   `api-nearby`; `nuc-smoke` checks `/healthz` and `/api/v1/cities`.

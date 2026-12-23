@@ -57,10 +57,10 @@ from the web reference. Swift tests cover its outcomes, minimal payload keys,
 anonymous withdrawal, storage bounds and failures, UTC expiry, exact retries,
 consent, identity/lifecycle controls and deletion during in-flight requests.
 An unsigned iPhoneOS app build and the complete Swift package suite were run on
-Soyuz. Exact final counts and hosted checks are recorded on the PR.
+the Mac workstation. Exact final counts and hosted checks are recorded on the PR.
 
 Native UI and actual iOS sampling are **unverified**. The connected device tool
-exposes only the Linux host; Soyuz's installed simulators are not registered
+exposes only the Linux host; the Mac workstation's installed simulators are not registered
 there. No simulator was driven through SSH as a substitute. Before enabling
 collection, use a supported iOS device session to record sampling gaps,
 foreground/background and permission transitions, interrupted network retries,

@@ -83,7 +83,7 @@
 
 ### Task 7: Wiring, config, compose, docs for the backend half
 
-**Files:** `backend/cmd/api/main.go`, `backend/internal/providers/providers.go`, `backend/.env.example`, `backend/docker-compose.yml`, `backend/docker-compose.nuc.yml`, `README.md`, `docs/deployment/nuc-almaz.md`.
+**Files:** `backend/cmd/api/main.go`, `backend/internal/providers/providers.go`, `backend/.env.example`, `backend/docker-compose.yml`, `backend/docker-compose.nuc.yml`, `README.md`, `docs/deployment/production-edge.md`.
 
 - [ ] Wire registry and drafter into `Deps` and the worker; env vars from spec §7; docs describe how to pick a provider and point `LLM_BASE_URL` at Ollama or OpenRouter.
 - [ ] `go vet ./... && go test ./... && go build ./...` green; `docker compose config` green.
@@ -115,7 +115,7 @@
 
 ### Task 11: Web deployment and docs
 
-**Files:** `web/Dockerfile` (node build stage → `nginx:alpine`), `web/nginx.conf`, compose `web` services in both compose files, `.gitea/workflows/ci.yml` (node job: `npm ci`, `check`, `test:unit`, `build`), `README.md`, `docs/deployment/nuc-almaz.md`, `Makefile` (`web-dev`, `web-build`).
+**Files:** `web/Dockerfile` (node build stage → `nginx:alpine`), `web/nginx.conf`, compose `web` services in both compose files, `.gitea/workflows/ci.yml` (node job: `npm ci`, `check`, `test:unit`, `build`), `README.md`, `docs/deployment/production-edge.md`, `Makefile` (`web-dev`, `web-build`).
 
 - [ ] Verify: `docker compose config`, CI file parses, `npm run build` output served by nginx config in a local container responds on `/` and proxies `/api/v1/cities`.
 - [ ] Commit: `feat(web): nginx image, compose service, CI, and docs`.

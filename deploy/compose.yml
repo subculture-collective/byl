@@ -57,7 +57,7 @@ services:
     environment:
       API_UPSTREAM: http://api:8080
     ports:
-      - '10.0.0.56:3093:80'
+      - '${WEB_BIND_ADDRESS:?set WEB_BIND_ADDRESS to the private address}:3093:80'
     depends_on:
       api:
         condition: service_healthy
